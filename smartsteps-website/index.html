@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartSteps Academy</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#f8fafc;
+  color:#1f2937;
+}
+
+html{scroll-behavior:smooth}
+
+/* ---------- LANGUAGE BUTTON ---------- */
+.lang-btn{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:#111827;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:6px;
+  cursor:pointer;
+  z-index:1000;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:80px 100px;
+}
+
+.hero-text{
+  max-width:520px;
+}
+
+.hero-text h1{
+  font-size:48px;
+  font-weight:800;
+  line-height:1.2;
+}
+
+.hero-text p{
+  margin:20px 0;
+  color:#4b5563;
+  line-height:1.6;
+}
+
+.subjects{
+  display:flex;
+  gap:20px;
+  margin-bottom:30px;
+  color:#374151;
+  font-size:14px;
+}
+
+.btn-orange{
+  background:#f97316;
+  color:white;
+  padding:14px 24px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  margin-right:10px;
+}
+
+.btn-blue{
+  background:#2563eb;
+  color:white;
+  padding:14px 24px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.hero img{
+  width:420px;
+}
+
+/* ---------- SECTIONS ---------- */
+.section{
+  padding:80px 100px;
+}
+
+.section h2{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:50px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+
+.card{
+  background:white;
+  border-radius:14px;
+  padding:30px;
+  box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.card h3{margin-bottom:15px}
+.card ul{list-style:none;margin-bottom:20px}
+.card ul li{margin-bottom:10px}
+.price{font-weight:bold;margin-bottom:20px}
+
+/* ---------- SPLIT ---------- */
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+}
+
+.steps .step{
+  display:flex;
+  gap:20px;
+  margin-bottom:25px;
+}
+
+.step span{
+  font-size:22px;
+  font-weight:bold;
+  color:#2563eb;
+}
+
+.teacher{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.teacher img{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+}
+
+.checklist li{margin-bottom:10px}
+
+/* ---------- FORM ---------- */
+form{
+  max-width:600px;
+  margin:auto;
+  display:grid;
+  gap:15px;
+}
+
+input,select,textarea{
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #d1d5db;
+}
+
+button{
+  background:#2563eb;
+  color:white;
+  padding:14px;
+  border:none;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ---------- ANIMATION ---------- */
+.fade{
+  animation:fade 1.2s ease forwards;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(30px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+/* ---------- WHATSAPP ---------- */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:white;
+  padding:14px 22px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<button class="lang-btn" onclick="switchLang()">AR / EN</button>
+
+<!-- HERO -->
+<section class="hero fade">
+  <div class="hero-text">
+    <h1 id="h1">Learn. Grow.<br>Achieve.</h1>
+    <p id="heroDesc">
+      High-quality online learning for students from
+      Grade 1 to Grade 12, universities – live classes, personalized
+      support, and qualified teachers.
+    </p>
+
+    <div class="subjects">
+      <span id="s1">📘 Math</span>
+      <span id="s2">🔬 Science</span>
+      <span id="s3">📖 English</span>
+      <span id="s4">🌍 French</span>
+    </div>
+
+    <a href="#trial" class="btn-orange" id="btnTrial">Book Free Trial</a>
+    <a href="programs.html" class="btn-blue" id="btnPrograms">View Programs</a>
+  </div>
+
+  <img src="images/hero.jpg" alt="Online Learning">
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="section fade">
+  <h2 id="why">Why Choose SmartSteps Academy?</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3 id="c1t">Core Subjects (Grades 1–12)</h3>
+      <ul>
+        <li id="c1m">✔ Math</li>
+        <li id="c1s">✔ Science</li>
+        <li id="c1e">✔ English</li>
+        <li id="c1f">✔ French</li>
+      </ul>
+      <div class="price" id="c1p">$85 / month</div>
+      <a href="schedule.html" class="btn-blue" id="vs">View Schedule</a>
+    </div>
+
+    <div class="card">
+      <h3 id="c2t">Private Tutoring</h3>
+      <p id="c2d">One-to-one customized lessons for focused learning.</p>
+      <div class="price" id="c2p">$8 – $15 per hour</div>
+      <a href="private.html" class="btn-blue" id="bp">Book a Private Class</a>
+    </div>
+
+    <div class="card">
+      <h3 id="c3t">Skill Courses</h3>
+      <ul>
+        <li id="sc1">Coding for Kids</li>
+        <li id="sc2">Reading & Writing Club</li>
+        <li id="sc3">Homework Support</li>
+        <li id="sc4">Math Booster Camp</li>
+      </ul>
+      <div class="price" id="c3p">Starting at $20</div>
+      <a href="skills.html" class="btn-blue" id="es">Explore Skill Courses</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW + TEACHERS -->
+<section class="section fade">
+  <div class="split">
+    <div class="steps">
+      <h2 id="how">How It Works</h2>
+
+      <div class="step"><span>1</span><div><h4 id="hstep1">Choose Your Program</h4><p id="hd1">Exam-based curriculum.</p></div></div>
+      <div class="step"><span>2</span><div><h4 id="hstep2">Attend a Free Trial</h4><p id="hd2">Live sessions.</p></div></div>
+      <div class="step"><span>3</span><div><h4 id="hstep3">Enroll Monthly</h4><p id="hd3">Track progress.</p></div></div>
+      <div class="step"><span>4</span><div><h4 id="hstep4">Track Progress</h4><p id="hd4">Result-driven learning.</p></div></div>
+    </div>
+
+    <div>
+      <h2 id="teach">Meet Our Teachers</h2>
+
+      <div class="teacher">
+        <img src="https://i.pravatar.cc/100?img=5">
+        <img src="https://i.pravatar.cc/100?img=12">
+      </div>
+
+      <ul class="checklist">
+        <li id="t1">✔ Experienced in teaching Grades 1–12</li>
+        <li id="t2">✔ Trained in online education technology</li>
+        <li id="t3">✔ Friendly, patient, and qualified</li>
+        <li id="t4">✔ Background-checked professionals</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FREE TRIAL FORM -->
+<section class="section fade" id="trial">
+  <h2 id="trialTitle">Book a Free Trial</h2>
+  <form>
+    <input id="f1" placeholder="Parent Name">
+    <input id="f2" placeholder="Email">
+    <input id="f3" placeholder="Phone">
+    <select id="f4">
+      <option>Grade 1–4</option>
+      <option>Grade 5–8</option>
+      <option>Grade 9–12</option>
+    </select>
+    <textarea id="f5" placeholder="Message"></textarea>
+    <button id="f6">Submit</button>
+  </form>
+</section>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/96176752220" target="_blank" id="wa">
+WhatsApp Us
+</a>
+
+<script>
+let ar=false;
+function switchLang(){
+ar=!ar;
+document.body.dir = ar ? "rtl" : "ltr";
+
+h1.innerHTML = ar?"تعلّم. تطوّر.<br>انجح.":"Learn. Grow.<br>Achieve.";
+heroDesc.innerText = ar?"تعليم أونلاين عالي الجودة للطلاب من الصف الأول حتى العاشر.":"High-quality online learning for students from Grade 1 to Grade 10.";
+
+s1.innerText=ar?"📘 رياضيات":"📘 Math";
+s2.innerText=ar?"🔬 علوم":"🔬 Science";
+s3.innerText=ar?"📖 إنجليزي":"📖 English";
+s4.innerText=ar?"🌍 فرنسي":"🌍 French";
+
+btnTrial.innerText=ar?"احجز حصة مجانية":"Book Free Trial";
+btnPrograms.innerText=ar?"عرض البرامج":"View Programs";
+
+why.innerText=ar?"لماذا أكاديمية سمارت ستيبس؟":"Why Choose SmartSteps Academy?";
+
+c1t.innerText=ar?"المواد الأساسية (الصف 1–12)":"Core Subjects (Grades 1–12)";
+c1m.innerText=ar?"✔ رياضيات":"✔ Math";
+c1s.innerText=ar?"✔ علوم":"✔ Science";
+c1e.innerText=ar?"✔ إنجليزي":"✔ English";
+c1f.innerText=ar?"✔ فرنسي":"✔ French";
+c1p.innerText=ar?"$85 شهرياً":"$85 / month";
+
+c2t.innerText=ar?"دروس خاصة":"Private Tutoring";
+c2d.innerText=ar?"دروس فردية مخصصة.":"One-to-one customized lessons.";
+c2p.innerText=ar?"$8 – $15 للساعة":"$8 – $15 per hour";
+
+c3t.innerText=ar?"دورات مهارية":"Skill Courses";
+sc1.innerText=ar?"برمجة للأطفال":"Coding for Kids";
+sc2.innerText=ar?"نادي القراءة والكتابة":"Reading & Writing Club";
+sc3.innerText=ar?"دعم الواجبات":"Homework Support";
+sc4.innerText=ar?"معسكر تقوية الرياضيات":"Math Booster Camp";
+c3p.innerText=ar?"تبدأ من $20":"Starting at $20";
+
+vs.innerText=ar?"عرض الجدول":"View Schedule";
+bp.innerText=ar?"حجز درس خاص":"Book a Private Class";
+es.innerText=ar?"استكشاف الدورات":"Explore Skill Courses";
+
+how.innerText=ar?"كيف يعمل النظام":"How It Works";
+hstep1.innerText=ar?"اختر البرنامج":"Choose Your Program";
+hd1.innerText=ar?"منهج قائم على الامتحانات":"Exam-based curriculum";
+hstep2.innerText=ar?"حصة تجريبية":"Attend a Free Trial";
+hd2.innerText=ar?"حصص مباشرة":"Live sessions";
+hstep3.innerText=ar?"اشتراك شهري":"Enroll Monthly";
+hd3.innerText=ar?"تتبع التقدم":"Track progress";
+hstep4.innerText=ar?"تابع النتائج":"Track Progress";
+hd4.innerText=ar?"تجربة تعليمية فعالة":"Result-driven learning";
+
+teach.innerText=ar?"تعرف على المدرسين":"Meet Our Teachers";
+t1.innerText=ar?"✔ خبرة في تدريس الصفوف 1–12":"✔ Experienced in teaching Grades 1–12";
+t2.innerText=ar?"✔ خبرة في التعليم أونلاين":"✔ Trained in online education technology";
+t3.innerText=ar?"✔ ودودون وصبورون":"✔ Friendly, patient, and qualified";
+t4.innerText=ar?"✔ موثوقون ومعتمدون":"✔ Background-checked professionals";
+
+trialTitle.innerText=ar?"احجز حصة تجريبية مجانية":"Book a Free Trial";
+f1.placeholder=ar?"اسم ولي الأمر":"Parent Name";
+f2.placeholder=ar?"البريد الإلكتروني":"Email";
+f3.placeholder=ar?"رقم الهاتف":"Phone";
+f5.placeholder=ar?"رسالتك":"Message";
+f6.innerText=ar?"إرسال":"Submit";
+wa.innerText=ar?"تواصل عبر واتساب":"WhatsApp Us";
+}
+</script>
+
+</body>
+</html>
